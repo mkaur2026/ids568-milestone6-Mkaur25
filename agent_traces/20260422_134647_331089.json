@@ -1,0 +1,48 @@
+{
+  "trace_id": "20260422_134647_331089",
+  "query": "What is RAG?",
+  "steps": [
+    {
+      "type": "thought",
+      "content": "Analyzing query: What is RAG?"
+    },
+    {
+      "type": "routing_decision",
+      "selected_tool": "retriever",
+      "reason": "The user asked for factual information, so the retriever tool should be used."
+    },
+    {
+      "type": "action",
+      "tool": "retriever",
+      "input": "What is RAG?"
+    },
+    {
+      "type": "observation",
+      "tool_output": {
+        "tool_name": "retriever",
+        "query": "What is RAG?",
+        "results": [
+          {
+            "source": "rag_intro.txt",
+            "text": "Retrieval-Augmented Generation (RAG) is a system design pattern that combines retrieval with generation.\nInstead of relying only on what a language model learned during training, RAG retrieves relevant external information at query time.\nA typical RAG pipeline includes document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation.\nRAG helps reduce hallucinations by grounding answers in retrieved evidence.",
+            "score": 3
+          },
+          {
+            "source": "vector_store_notes.txt",
+            "text": "A vector store stores embeddings and supports similarity search.\nFAISS is a fast open-source library for vector similarity search.\nChroma is another open-source option that supports persistence and metadata filtering.\nIn a RAG system, the query is also embedded, and the vector store returns the most similar document chunks.\nSimilarity can be measured using cosine similarity or L2 distance.",
+            "score": 2
+          },
+          {
+            "source": "chunking_notes.txt",
+            "text": "Chunking is the process of splitting documents into smaller pieces before embedding them.\nGood chunking improves retrieval quality because embeddings work better on focused pieces of text.\nIf chunks are too small, they may lose important context.\nIf chunks are too large, retrieval may become noisy and less precise.\nCommon chunking strategies include fixed-size chunking, recursive chunking, sentence-based chunking, and semantic chunking.",
+            "score": 1
+          }
+        ],
+        "latency_ms": 0.030040740966796875
+      }
+    }
+  ],
+  "final_answer": " RAG is a system design pattern that combines retrieval with generation. It reduces hallucinations by grounding answers in retrieved evidence and includes document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation.",
+  "success": true,
+  "total_duration_ms": 24819.671154022217
+}

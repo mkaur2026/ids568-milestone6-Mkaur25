@@ -1,0 +1,41 @@
+{
+  "query": "What is RAG?",
+  "documents_loaded": 3,
+  "chunks_created": 9,
+  "retrieved_results": [
+    {
+      "rank": 1,
+      "chunk_id": "rag_intro.txt_chunk_0",
+      "source": "rag_intro.txt",
+      "text": "Retrieval-Augmented Generation (RAG) is a system design pattern that combines retrieval with generation.\nInstead of relying only on what a language model learned during training, RAG retrieves relevant external informati",
+      "distance": 1.0118248462677002
+    },
+    {
+      "rank": 2,
+      "chunk_id": "rag_intro.txt_chunk_1",
+      "source": "rag_intro.txt",
+      "text": "raining, RAG retrieves relevant external information at query time.\nA typical RAG pipeline includes document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation.\nRAG he",
+      "distance": 1.04434335231781
+    },
+    {
+      "rank": 3,
+      "chunk_id": "rag_intro.txt_chunk_2",
+      "source": "rag_intro.txt",
+      "text": "etrieval, and grounded response generation.\nRAG helps reduce hallucinations by grounding answers in retrieved evidence.",
+      "distance": 1.1021976470947266
+    }
+  ],
+  "grounded_answer": " Retrieval-Augmented Generation (RAG) is a system design pattern that combines retrieval with generation. [Source: rag_intro.txt]",
+  "context_used": "[Source: rag_intro.txt | Chunk: rag_intro.txt_chunk_0]\nRetrieval-Augmented Generation (RAG) is a system design pattern that combines retrieval with generation.\nInstead of relying only on what a language model learned during training, RAG retrieves relevant external informati\n\n[Source: rag_intro.txt | Chunk: rag_intro.txt_chunk_1]\nraining, RAG retrieves relevant external information at query time.\nA typical RAG pipeline includes document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation.\nRAG he\n\n[Source: rag_intro.txt | Chunk: rag_intro.txt_chunk_2]\netrieval, and grounded response generation.\nRAG helps reduce hallucinations by grounding answers in retrieved evidence.",
+  "latency_ms": {
+    "embedding": 1895.5209255218506,
+    "index_creation": 0.81634521484375,
+    "retrieval": 13.910055160522461,
+    "generation": 3588.2790088653564,
+    "end_to_end": 5499.858140945435
+  },
+  "models": {
+    "embedding_model": "all-MiniLM-L6-v2",
+    "generation_model": "mistral"
+  }
+}

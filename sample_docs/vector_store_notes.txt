@@ -1,0 +1,5 @@
+A vector store stores embeddings and supports similarity search.
+FAISS is a fast open-source library for vector similarity search.
+Chroma is another open-source option that supports persistence and metadata filtering.
+In a RAG system, the query is also embedded, and the vector store returns the most similar document chunks.
+Similarity can be measured using cosine similarity or L2 distance.

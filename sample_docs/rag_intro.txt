@@ -1,0 +1,4 @@
+Retrieval-Augmented Generation (RAG) is a system design pattern that combines retrieval with generation.
+Instead of relying only on what a language model learned during training, RAG retrieves relevant external information at query time.
+A typical RAG pipeline includes document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation.
+RAG helps reduce hallucinations by grounding answers in retrieved evidence.

@@ -1,0 +1,32 @@
+{
+  "trace_id": "20260422_134746_090974",
+  "query": "Summarize what a vector store does.",
+  "steps": [
+    {
+      "type": "thought",
+      "content": "Analyzing query: Summarize what a vector store does."
+    },
+    {
+      "type": "routing_decision",
+      "selected_tool": "summarizer",
+      "reason": "The user asked for a summary, so the summarizer tool should be used."
+    },
+    {
+      "type": "action",
+      "tool": "summarizer",
+      "input": "Summarize what a vector store does."
+    },
+    {
+      "type": "observation",
+      "tool_output": {
+        "tool_name": "summarizer",
+        "input_text": "Summarize what a vector store does.",
+        "summary": " A vector store is a digital tool that allows users to create, store, and manipulate graphics composed of vectors rather than pixels, offering scalability without loss of quality.",
+        "latency_ms": 3741.8930530548096
+      }
+    }
+  ],
+  "final_answer": " A vector store is a digital tool that allows users to create, store, and manipulate graphics composed of vectors rather than pixels, offering scalability without loss of quality.",
+  "success": true,
+  "total_duration_ms": 3742.0780658721924
+}

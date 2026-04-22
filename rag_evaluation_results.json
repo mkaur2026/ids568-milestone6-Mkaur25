@@ -1,0 +1,181 @@
+{
+  "documents_loaded": 3,
+  "chunks_created": 9,
+  "models": {
+    "embedding_model": "all-MiniLM-L6-v2",
+    "generation_model": "mistral"
+  },
+  "latency_ms": {
+    "embedding": 1726.7272472381592,
+    "index_creation": 1.6968250274658203,
+    "average_retrieval": 205.1842212677002,
+    "average_generation": 7137.330102920532,
+    "end_to_end": 75163.29097747803
+  },
+  "overall_metrics": {
+    "average_precision_at_3": 0.8333333333333334,
+    "average_recall_at_3": 2.5
+  },
+  "evaluation_results": [
+    {
+      "query": "What does RAG stand for?",
+      "relevant_sources": [
+        "rag_intro.txt"
+      ],
+      "retrieved_sources": [
+        "rag_intro.txt",
+        "rag_intro.txt",
+        "rag_intro.txt"
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 3.0,
+      "retrieval_time_ms": 14.55998420715332,
+      "generation_time_ms": 7928.221940994263,
+      "grounded_answer": " The provided context does not explicitly state what RAG stands for. However, given the context of Retrieval-Augmented Generation (RAG) being a system design pattern that combines retrieval with generation, it is reasonable to infer that RAG may be an acronym for Retrieval-Augmented Generation. But without explicit confirmation, this is only an educated guess based on the context provided."
+    },
+    {
+      "query": "What problem does RAG help reduce?",
+      "relevant_sources": [
+        "rag_intro.txt"
+      ],
+      "retrieved_sources": [
+        "rag_intro.txt",
+        "rag_intro.txt",
+        "rag_intro.txt"
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 3.0,
+      "retrieval_time_ms": 176.42974853515625,
+      "generation_time_ms": 6401.192903518677,
+      "grounded_answer": " RAG helps reduce hallucinations by grounding answers in retrieved evidence. (source: rag_intro.txt | Chunk: rag_intro.txt_chunk_2)"
+    },
+    {
+      "query": "What are the main steps in a RAG pipeline?",
+      "relevant_sources": [
+        "rag_intro.txt"
+      ],
+      "retrieved_sources": [
+        "rag_intro.txt",
+        "rag_intro.txt",
+        "rag_intro.txt"
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 3.0,
+      "retrieval_time_ms": 193.72320175170898,
+      "generation_time_ms": 6605.094909667969,
+      "grounded_answer": " The main steps in a RAG pipeline, according to the provided context, are document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation. [rag_intro.txt_chunk_1]"
+    },
+    {
+      "query": "Why is chunking important?",
+      "relevant_sources": [
+        "chunking_notes.txt"
+      ],
+      "retrieved_sources": [
+        "chunking_notes.txt",
+        "chunking_notes.txt",
+        "chunking_notes.txt"
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 3.0,
+      "retrieval_time_ms": 166.15676879882812,
+      "generation_time_ms": 9345.54409980774,
+      "grounded_answer": " The provided context suggests that chunking is important because it improves retrieval quality by making embeddings work better on focused pieces of text (source: chunking_notes.txt_chunk_0). However, if chunks are too small, they may lose important context, and if they are too large, retrieval may become noisy and less precise (source: chunking_notes.txt_chunk_1)."
+    },
+    {
+      "query": "What happens if chunks are too small?",
+      "relevant_sources": [
+        "chunking_notes.txt"
+      ],
+      "retrieved_sources": [
+        "chunking_notes.txt",
+        "chunking_notes.txt",
+        "chunking_notes.txt"
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 3.0,
+      "retrieval_time_ms": 178.53832244873047,
+      "generation_time_ms": 6704.874038696289,
+      "grounded_answer": " The provided context indicates that if chunks are too small, they may lose important context. (Source: chunking_notes.txt | Chunk: chunking_notes.txt_chunk_1)"
+    },
+    {
+      "query": "What happens if chunks are too large?",
+      "relevant_sources": [
+        "chunking_notes.txt"
+      ],
+      "retrieved_sources": [
+        "chunking_notes.txt",
+        "chunking_notes.txt",
+        "chunking_notes.txt"
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 3.0,
+      "retrieval_time_ms": 220.15690803527832,
+      "generation_time_ms": 3861.3040447235107,
+      "grounded_answer": " If chunks are too large, retrieval may become noisy and less precise (source: chunking_notes.txt_chunk_1)."
+    },
+    {
+      "query": "What is FAISS used for?",
+      "relevant_sources": [
+        "vector_store_notes.txt"
+      ],
+      "retrieved_sources": [
+        "chunking_notes.txt",
+        "rag_intro.txt",
+        "rag_intro.txt"
+      ],
+      "precision_at_k": 0.0,
+      "recall_at_k": 0.0,
+      "retrieval_time_ms": 225.36396980285645,
+      "generation_time_ms": 4393.98193359375,
+      "grounded_answer": " The provided context does not contain enough information about the use of FAISS (if mentioned at all)."
+    },
+    {
+      "query": "What does a vector store do?",
+      "relevant_sources": [
+        "vector_store_notes.txt"
+      ],
+      "retrieved_sources": [
+        "vector_store_notes.txt",
+        "vector_store_notes.txt",
+        "chunking_notes.txt"
+      ],
+      "precision_at_k": 0.6666666666666666,
+      "recall_at_k": 2.0,
+      "retrieval_time_ms": 239.93206024169922,
+      "generation_time_ms": 5158.746957778931,
+      "grounded_answer": " A vector store stores embeddings and supports similarity search. (source: vector_store_notes.txt)"
+    },
+    {
+      "query": "How is similarity measured in a RAG system?",
+      "relevant_sources": [
+        "vector_store_notes.txt"
+      ],
+      "retrieved_sources": [
+        "vector_store_notes.txt",
+        "vector_store_notes.txt",
+        "rag_intro.txt"
+      ],
+      "precision_at_k": 0.6666666666666666,
+      "recall_at_k": 2.0,
+      "retrieval_time_ms": 255.08928298950195,
+      "generation_time_ms": 8615.725040435791,
+      "grounded_answer": " Similarity in a RAG system can be measured using cosine similarity or L2 distance. (Source: vector_store_notes.txt | Chunks: vector_store_notes.txt_chunk_1, vector_store_notes.txt_chunk_2)"
+    },
+    {
+      "query": "How does RAG use external information?",
+      "relevant_sources": [
+        "rag_intro.txt"
+      ],
+      "retrieved_sources": [
+        "rag_intro.txt",
+        "rag_intro.txt",
+        "rag_intro.txt"
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 3.0,
+      "retrieval_time_ms": 381.89196586608887,
+      "generation_time_ms": 12358.615159988403,
+      "grounded_answer": " RAG uses external information by retrieving it at query time to help generate responses. This is done as part of the typical RAG pipeline, which includes document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation (rag_intro.txt_chunk_1). The retrieved information helps reduce hallucinations by grounding answers in the evidence (rag_intro.txt_chunk_2)."
+    }
+  ]
+}

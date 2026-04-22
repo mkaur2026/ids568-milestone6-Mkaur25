@@ -1,0 +1,42 @@
+[
+  {
+    "query": "What does RAG stand for?",
+    "relevant_sources": ["rag_intro.txt"]
+  },
+  {
+    "query": "What problem does RAG help reduce?",
+    "relevant_sources": ["rag_intro.txt"]
+  },
+  {
+    "query": "What are the main steps in a RAG pipeline?",
+    "relevant_sources": ["rag_intro.txt"]
+  },
+  {
+    "query": "Why is chunking important?",
+    "relevant_sources": ["chunking_notes.txt"]
+  },
+  {
+    "query": "What happens if chunks are too small?",
+    "relevant_sources": ["chunking_notes.txt"]
+  },
+  {
+    "query": "What happens if chunks are too large?",
+    "relevant_sources": ["chunking_notes.txt"]
+  },
+  {
+    "query": "What is FAISS used for?",
+    "relevant_sources": ["vector_store_notes.txt"]
+  },
+  {
+    "query": "What does a vector store do?",
+    "relevant_sources": ["vector_store_notes.txt"]
+  },
+  {
+    "query": "How is similarity measured in a RAG system?",
+    "relevant_sources": ["vector_store_notes.txt"]
+  },
+  {
+    "query": "How does RAG use external information?",
+    "relevant_sources": ["rag_intro.txt"]
+  }
+]

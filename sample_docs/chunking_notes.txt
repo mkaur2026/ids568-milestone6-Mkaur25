@@ -1,0 +1,5 @@
+Chunking is the process of splitting documents into smaller pieces before embedding them.
+Good chunking improves retrieval quality because embeddings work better on focused pieces of text.
+If chunks are too small, they may lose important context.
+If chunks are too large, retrieval may become noisy and less precise.
+Common chunking strategies include fixed-size chunking, recursive chunking, sentence-based chunking, and semantic chunking.
