@@ -31,19 +31,14 @@ Evaluation metrics:
 - Recall@3
 
 ### Results:
-- Average Precision@3: **0.83**
-- Average Recall@3: **2.50**
+- Average Precision@3: **0.30**
+- Average Recall@3: **0.90**
 
 ### Observations:
-- Most queries correctly retrieved relevant sources (Queries 1–6, 10)
-- Some failures occurred when semantic similarity was weak
-
-Example failure:
-- Query: *"What is FAISS used for?"*
-- Retrieved irrelevant sources
-- Precision@3 = 0.00
-
-This indicates embedding limitations or insufficient document diversity.
+- The pipeline often retrieved at least one relevant source, but precision was lower because top-3 results sometimes included irrelevant documents.
+- Recall remained relatively strong because relevant documents were frequently present in the retrieved set.
+- Retrieval performance was strong for RAG and chunking-related queries, but weaker for vector store and FAISS-related queries.
+- This indicates limitations in embedding similarity for certain query types.
 
 ---
 
@@ -52,65 +47,77 @@ This indicates embedding limitations or insufficient document diversity.
 The model successfully:
 - Used retrieved context for answers
 - Avoided hallucination when context was missing
-- Explicitly stated when information was insufficient (Query 7)
+- Explicitly stated when information was insufficient (e.g., FAISS-related queries)
 
 Strengths:
 - Strong grounding for most queries
-- Clear use of source-based answers
+- Answers tied to retrieved evidence
+- Clear use of source-based reasoning
 
 Limitations:
-- Sometimes overly cautious (Query 1)
-- Does not infer answers beyond provided text
+- Occasionally overly cautious when information is implicit
+- Does not infer beyond explicitly provided context
 
 ---
 
 ## 5. Failure Analysis
 
 ### Retrieval Failures
-- Occurred when embedding similarity failed
-- Example: FAISS query mismatch
+- Occurred when semantic similarity between query and documents was weak
+- Example: FAISS-related query retrieved irrelevant chunks
 
 ### Generation Failures
-- Occurred when context lacked explicit phrasing
+- Occurred when context did not explicitly contain the answer
 - Example: acronym expansion not directly stated
 
-### Key Insight:
-- Most failures originate from retrieval, not generation
+### Key Insight
+- Most failures originate from retrieval rather than generation
+- Improving retrieval would significantly improve overall performance
 
 ---
 
 ## 6. Latency Analysis
 
 Average Latency:
-- Retrieval: ~205 ms
-- Generation: ~7137 ms
-- End-to-End: ~75 seconds for 10 queries
+- Retrieval: **131.14 ms**
+- Generation: **6057.75 ms**
+- Embedding: **1773.17 ms**
+- Index creation: **0.28 ms**
+- End-to-End runtime (10 queries): **63668.58 ms**
 
-Observations:
-- Generation dominates latency
-- Retrieval is efficient
-- Embedding cost is incurred once
+### Observations:
+- Generation dominates total latency
+- Retrieval is fast and efficient
+- Embedding and indexing are one-time costs
+- The system is bottlenecked by LLM inference
 
 ---
 
 ## 7. Limitations
 
 - Small dataset limits retrieval diversity
-- Character-based chunking introduces broken text segments
-- Embedding model may miss semantic matches
-- No reranking or advanced retrieval techniques used
+- Character-based chunking can split words awkwardly
+- Embedding model may miss semantic relationships
+- No reranking or query expansion techniques used
+- Retrieval quality varies significantly across query types
 
 ---
 
 ## 8. Conclusion
 
 The RAG pipeline demonstrates:
-- Effective retrieval + grounding integration
-- Strong performance on structured queries
+- Effective integration of retrieval and generation
+- Strong grounding behavior using a real 7B model
 - Clear separation of retrieval vs generation failures
 
-Future improvements:
-- Better chunking (sentence-based)
-- Larger dataset
-- Reranking models
-- Multi-query retrieval
+Overall:
+- Retrieval is moderately accurate but improvable
+- Generation is reliable when context is sufficient
+- System performance is primarily limited by retrieval quality
+
+### Future Improvements:
+- Use sentence-based or semantic chunking
+- Expand document corpus
+- Add reranking models
+- Use multi-query retrieval strategies
+- Improve embedding quality for better semantic matching
