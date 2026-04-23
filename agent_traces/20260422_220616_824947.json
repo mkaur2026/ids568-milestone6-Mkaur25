@@ -1,10 +1,10 @@
 {
-  "trace_id": "20260422_134719_529235",
-  "query": "Why is chunking important?",
+  "trace_id": "20260422_220616_824947",
+  "query": "What happens if chunks are too large?",
   "steps": [
     {
       "type": "thought",
-      "content": "Analyzing query: Why is chunking important?"
+      "content": "Analyzing query: What happens if chunks are too large?"
     },
     {
       "type": "routing_decision",
@@ -14,23 +14,23 @@
     {
       "type": "action",
       "tool": "retriever",
-      "input": "Why is chunking important?"
+      "input": "What happens if chunks are too large?"
     },
     {
       "type": "observation",
       "tool_output": {
         "tool_name": "retriever",
-        "query": "Why is chunking important?",
+        "query": "What happens if chunks are too large?",
         "results": [
           {
             "source": "chunking_notes.txt",
             "text": "Chunking is the process of splitting documents into smaller pieces before embedding them.\nGood chunking improves retrieval quality because embeddings work better on focused pieces of text.\nIf chunks are too small, they may lose important context.\nIf chunks are too large, retrieval may become noisy and less precise.\nCommon chunking strategies include fixed-size chunking, recursive chunking, sentence-based chunking, and semantic chunking.",
-            "score": 3
+            "score": 5
           },
           {
             "source": "rag_intro.txt",
             "text": "Retrieval-Augmented Generation (RAG) is a system design pattern that combines retrieval with generation.\nInstead of relying only on what a language model learned during training, RAG retrieves relevant external information at query time.\nA typical RAG pipeline includes document ingestion, chunking, embedding generation, vector indexing, retrieval, and grounded response generation.\nRAG helps reduce hallucinations by grounding answers in retrieved evidence.",
-            "score": 2
+            "score": 1
           },
           {
             "source": "vector_store_notes.txt",
@@ -38,11 +38,11 @@
             "score": 1
           }
         ],
-        "latency_ms": 0.03504753112792969
+        "latency_ms": 0.08606910705566406
       }
     }
   ],
-  "final_answer": " Chunking improves retrieval quality because embeddings work better on focused pieces of text, preventing loss of important context if chunks are not too small and avoiding noisy and less precise retrieval if chunks are not too large.",
+  "final_answer": " Retrieval may become noisy and less precise.",
   "success": true,
-  "total_duration_ms": 8367.953300476074
+  "total_duration_ms": 1603.714942932129
 }

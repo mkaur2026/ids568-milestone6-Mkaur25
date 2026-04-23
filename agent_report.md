@@ -7,7 +7,7 @@ This project implements a lightweight multi-tool agent for document-based questi
 The agent includes:
 - a **retriever tool** for factual and document-grounded questions
 - a **summarizer tool** for summary-style requests
-- a simple **routing policy** that selects a tool based on query intent
+- a simple **routing policy** that selects either one tool or a two-step retrieval-then-summarization workflow
 - observable **JSON traces** stored in `agent_traces/`
 
 The final workflow uses a real open-weight local model:
@@ -41,6 +41,16 @@ The summarizer is selected for:
 Example:
 - "Summarize what a vector store does."
 
+### Retrieval-Then-Summarization Workflow
+The agent uses both tools when a query explicitly requires finding information first and then summarizing it.
+
+Example:
+- "Retrieve the information about vector stores and then summarize it briefly."
+
+This makes the workflow more clearly multi-step:
+1. retrieve relevant document content
+2. summarize the retrieved evidence
+
 This routing logic is intentionally simple and observable so that tool decisions are easy to inspect and explain.
 
 ---
@@ -57,6 +67,8 @@ For each query, it:
 2. returns the top matching results
 3. passes retrieved context into the LLM
 4. generates a grounded answer using Mistral
+
+For the retrieval-then-summarization workflow, the agent first retrieves relevant content and then passes that retrieved context into the summarizer tool.
 
 This makes retrieval a callable tool inside the agent workflow.
 
@@ -75,7 +87,7 @@ The agent was evaluated on 10 tasks:
 7. What is FAISS used for?
 8. What does a vector store do?
 9. How is similarity measured in a RAG system?
-10. Summarize what a vector store does.
+10. Retrieve the information about vector stores and then summarize it briefly.
 
 Each task produced a trace file showing:
 - thought
@@ -91,14 +103,14 @@ Each task produced a trace file showing:
 ### Strengths
 - Tool selection is transparent and easy to debug
 - Retrieval integration is simple and functional
-- The agent successfully handles both factual lookup and summarization
+- The agent successfully handles factual lookup, direct summarization, and a simple two-step retrieval-then-summarization workflow
 - Traces provide clear evidence trails for each task
 
 ### Weaknesses
 - Routing logic is rule-based, not learned
 - Retrieval is lightweight and not as strong as the FAISS-based retriever in Part 1
 - Small document set limits task diversity
-- Summarizer tool uses the query text directly rather than a richer retrieved context workflow
+- The multi-step workflow is still simple and does not support more advanced planning
 
 ---
 
@@ -123,7 +135,7 @@ The system uses **Mistral 7B via Ollama** because it satisfies the assignment re
 - **Latency:** slower than retrieval, because generation dominates runtime
 - **Reliability:** local inference avoids external API dependence
 
-Generation latency is the main bottleneck, while retrieval/routing are relatively fast.
+Generation latency is the main bottleneck, while retrieval and routing are relatively fast.
 
 ---
 
@@ -134,9 +146,10 @@ The agent demonstrates:
 - retrieval as a callable tool
 - observable decision traces
 - grounded answering with a real local 7B model
+- a simple retrieval-then-summarization workflow
 
 Future improvements:
 - use FAISS-based retrieval directly inside the agent
 - add a classifier-based router
 - support richer multi-step task decomposition
-- improve summarization with retrieved evidence instead of raw query-only input
+- improve summarization with stronger evidence selection

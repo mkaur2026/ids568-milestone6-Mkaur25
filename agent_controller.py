@@ -1,4 +1,3 @@
-
 import os
 import json
 import time
@@ -94,7 +93,9 @@ class AgentController:
     def route_query(self, query):
         query_lower = query.lower()
 
-        if any(word in query_lower for word in ["summarize", "summary", "brief", "condense"]):
+        if "retrieve" in query_lower and any(word in query_lower for word in ["summarize", "summary", "brief", "condense"]):
+            return "retrieve_then_summarize", "The query asks to retrieve information first and then summarize it, so both tools should be used."
+        elif any(word in query_lower for word in ["summarize", "summary", "brief", "condense"]):
             return "summarizer", "The user asked for a summary, so the summarizer tool should be used."
         else:
             return "retriever", "The user asked for factual information, so the retriever tool should be used."
@@ -178,6 +179,39 @@ Answer:
 
             final_answer = summary_output["summary"]
 
+        elif selected_tool == "retrieve_then_summarize":
+            retrieval_output = self.retriever_tool.run(query)
+
+            trace["steps"].append({
+                "type": "action",
+                "tool": "retriever",
+                "input": query
+            })
+
+            trace["steps"].append({
+                "type": "observation",
+                "tool_output": retrieval_output
+            })
+
+            context = "\n\n".join(
+                [f"[Source: {item['source']}]\n{item['text']}" for item in retrieval_output["results"]]
+            )
+
+            summary_output = self.summarizer_tool.run(context)
+
+            trace["steps"].append({
+                "type": "action",
+                "tool": "summarizer",
+                "input": context
+            })
+
+            trace["steps"].append({
+                "type": "observation",
+                "tool_output": summary_output
+            })
+
+            final_answer = summary_output["summary"]
+
         else:
             final_answer = "No valid tool selected."
             trace["success"] = False
@@ -212,7 +246,7 @@ def main():
         "What is FAISS used for?",
         "What does a vector store do?",
         "How is similarity measured in a RAG system?",
-        "Summarize what a vector store does." 
+        "Retrieve the information about vector stores and then summarize it briefly."
     ]
 
     for query in test_queries:

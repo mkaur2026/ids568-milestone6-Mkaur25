@@ -32,7 +32,7 @@ The system uses:
 ## Setup Instructions
 
 ### 1. Clone the repository
-git clone <your-repo-url>  
+git clone https://github.com/mkaur2026/ids568-milestone6-Mkaur25.git  
 cd ids568-milestone6-Mkaur25  
 
 ### 2. Create and activate a virtual environment
@@ -79,7 +79,7 @@ This runs:
 ### Run Part 2: Agent Controller
 python agent_controller.py  
 
-This runs the multi-tool agent on 10 evaluation tasks and saves traces in agent_traces/.  
+This runs the multi-tool agent on 10 evaluation tasks, including a retrieval-then-summarization workflow, and saves traces in agent_traces/.
 
 ---
 
